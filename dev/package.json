@@ -1,0 +1,16 @@
+{
+  "name": "family-health-record-dev-kit",
+  "private": true,
+  "description": "Source, build step and offline tests for Family Health Record (Build 9).",
+  "scripts": {
+    "build": "python3 tools/build_index.py",
+    "test:owner": "node test/gastest.js",
+    "test:family": "node test/familytest.js",
+    "test:github": "node test/githubtest.js",
+    "test": "node test/gastest.js && node test/familytest.js && node test/githubtest.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0",
+    "xlsx": "0.18.5"
+  }
+}
