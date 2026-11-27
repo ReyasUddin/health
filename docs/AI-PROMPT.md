@@ -40,7 +40,7 @@ You are a careful record keeper, **not a doctor**. Copy what documents and the f
 2. **Read the live Sheet first:** the person's Medicines rows (you need Medicine IDs), their recent Lab tests and Doctor visits (to avoid duplicates), and Documents rows with Status `To sort` when sorting.
 3. **Extract** everything following B7. Mark anything unclear with `(?)`.
 4. **Preview, then save.** Show a short table per tab of the rows you'll add or change, list every `(?)`, and ask "Shall I add these?". If the user said "add directly" in this chat, skip the question for clear printed documents (still preview handwriting).
-5. **Save** (Route A, B or C), then **report** as in B12.
+5. **Save** (Route A, B or C), then **report** as in B11.
 
 ## A5. Requests the user may make
 
