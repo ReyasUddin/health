@@ -1,6 +1,6 @@
 # Family Health Record
 
-A health record for each person in the family: medicines (with the history of every dose taken, and whether each medicine was prescribed or bought over the counter), symptoms, readings, exercise, doctor visits, lab results, conditions, vaccinations, documents and notes. Doctor reports as PDF, Word, Google Doc or Excel.
+A health record for each person in the family: medicines (with the history of every dose taken, and whether each medicine was prescribed or bought over the counter), symptoms, readings, exercise, doctor visits, lab results, conditions, vaccinations, documents and notes, plus a **notebook** for each person: what the family has learned about their health, sorted by topic. Doctor reports as PDF, Word, Google Doc or Excel.
 
 **Open the app:** https://reyasuddin.github.io/health/
 
@@ -27,4 +27,4 @@ The app is installed on the phone from that page (Chrome ⋮ › Install app, or
 - The server answers only with a valid code: the owner's code sees everyone, a family code sees only the people it was made for.
 - On the phone the app keeps a copy of the records it may show, so it opens without internet. **Lock this phone** removes it. Without "Remember this phone" the copy lasts only until the browser closes.
 
-Build 9 · 27 Nov 2026. Not a medical device: it keeps what you and your family write down and doesn't diagnose.
+Build 10 · 15 Dec 2026. Not a medical device: it keeps what you and your family write down and doesn't diagnose.

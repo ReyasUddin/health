@@ -17,7 +17,7 @@ const callCount = {};
   await step('setup() creates tabs and guide', async () => {
     E.ctx.setup();
     const names = E.main.getSheets().map(s => s.getName());
-    const want = ['AI guide', 'People', 'Medicines', 'Symptoms', 'Vitals', 'Exercise', 'Medicine log', 'Doctor visits', 'Lab tests', 'Conditions', 'Vaccinations', 'History', 'Documents', 'Notes'];
+    const want = ['AI guide', 'People', 'Medicines', 'Symptoms', 'Vitals', 'Exercise', 'Medicine log', 'Doctor visits', 'Lab tests', 'Conditions', 'Vaccinations', 'History', 'Documents', 'Notes', 'Notebook'];
     want.forEach(w => { if (names.indexOf(w) < 0) throw new Error('missing tab ' + w); });
     if (names.indexOf('Sheet1') >= 0) throw new Error('Sheet1 not removed');
     if (names[0] !== 'AI guide') throw new Error('guide not first: ' + names[0]);
@@ -139,6 +139,107 @@ const callCount = {};
   });
   await page.screenshot({path: OUT + '/history.png', fullPage: true});
 
+  await step('notebook: example notes grouped by section, lists and headings shown', async () => {
+    await page.click('.chip-person >> nth=0');
+    await page.click('[data-act=tab][data-tab=notebook]'); await page.waitForSelector('.nb-sec');
+    const secs = await page.$$eval('.nb-sec', els => els.map(e => e.dataset.cat));
+    if (secs.join(',') !== 'Diagnosis,Questions') throw new Error('sections ' + secs);
+    if (rows('Notebook').length !== 2) throw new Error('demo notebook rows ' + rows('Notebook').length);
+    const html = await page.innerHTML('.nb-sec[data-cat=Diagnosis] .nb-body');
+    if (!/<ul><li>Medicines taken every day/.test(html) || !/<h4>What helps<\/h4>/.test(html)) throw new Error('formatting ' + html.slice(0, 300));
+  });
+  await step('notebook: add from the app, saved to the Notebook tab in its section', async () => {
+    await page.click('.nb-top [data-act=nb-add]');
+    await page.selectOption('#f_category', 'Tests');
+    await page.fill('#f_title', 'HbA1c: what the number means');
+    await page.fill('#f_text', 'Average sugar over about 3 months.\n\n- Below 7%: usual target\n- 7.6%: still above target');
+    await page.fill('#f_source', 'Learned with Claude');
+    await page.click('#frm button[type=submit]'); await idle();
+    const r = rows('Notebook').find(x => x['Topic'] === 'HbA1c: what the number means');
+    if (!r || r['Category'] !== 'Tests' || r['Source'] !== 'Learned with Claude' || !/^Average sugar/.test(r['Details']) || !/^\d{4}-\d{2}-\d{2}$/.test(r['Date']) || r['Person'] !== 'Example Patient') throw new Error('row ' + JSON.stringify(r));
+    await page.waitForSelector('.nb-sec[data-cat=Tests] .nb-item[open]');
+  });
+  await step('notebook: rows an AI writes into the Sheet show up in the right sections', async () => {
+    const sh = E.sheet('Notebook'); const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+    const mk = o => head.map(h => (h in o ? o[h] : ''));
+    sh.getRange(sh.getLastRow() + 1, 1, 2, head.length).setValues([
+      mk({'Person': 'Example Patient', 'Date': '2026-12-14', 'Category': 'Diagnoses', 'Topic': 'High blood pressure: why it matters', 'Details': 'What it is:\n• Pressure in the arteries stays high\n• Raises the risk of stroke\n\n**Target:** below 130/80 if the doctor agrees', 'Source': 'Learned with Claude'}),
+      mk({'Person': 'Example Patient', 'Date': '2026-12-14', 'Category': 'Red flags', 'Topic': 'Go to hospital at once if', 'Details': '1. Chest pain\n2. Weakness on one side of the body', 'Source': 'Learned with Claude'})]);
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await page.waitForFunction(() => /Go to hospital at once/.test(document.body.textContent), null, {timeout: 8000});
+    const secs = await page.$$eval('.nb-sec', els => els.map(e => e.dataset.cat));
+    if (secs.join(',') !== 'Diagnosis,Tests,Warning signs,Questions') throw new Error('sections ' + secs);
+    await page.click('.nb-item:has-text("High blood pressure: why it matters") summary');
+    const html = await page.innerHTML('.nb-item:has-text("High blood pressure: why it matters") .nb-body');
+    if (!/<b>Target:<\/b>/.test(html) || !/<li>Raises the risk of stroke<\/li>/.test(html) || !/<h4>What it is<\/h4>/.test(html)) throw new Error('AI note formatting ' + html.slice(0, 300));
+    const ol = await page.innerHTML('.nb-item:has-text("Go to hospital at once") .nb-body');
+    if (!/<ol><li>Chest pain<\/li><li>Weakness/.test(ol)) throw new Error('numbered list ' + ol.slice(0, 200));
+    if (!rows('Notebook').every(x => x['Entry ID'] && x['Person ID'])) throw new Error('IDs not filled in');
+    await page.click('[data-act=tab][data-tab=timeline]'); await page.fill('#tl-q', 'stroke'); await page.waitForTimeout(100);
+    if (!/No entries match/.test(await page.textContent('#tl-list'))) throw new Error('notebook shown in the timeline');
+    await page.fill('#tl-q', ''); await page.click('[data-act=tab][data-tab=notebook]');
+  });
+  await page.screenshot({path: OUT + '/notebook.png', fullPage: true});
+  await step('notebook: search, section filter, open all', async () => {
+    await page.fill('#nb-q', 'stroke'); await page.waitForTimeout(100);
+    let t = await page.textContent('#nb-list');
+    if (!/High blood pressure/.test(t) || /HbA1c: what/.test(t)) throw new Error('search ' + t.slice(0, 200));
+    if (!(await page.$('.nb-t mark.hl')) && !/stroke/i.test(await page.textContent('.nb-item[open]'))) throw new Error('match not opened');
+    await page.fill('#nb-q', ''); await page.waitForTimeout(100);
+    await page.click('[data-act=nb-cat][data-cat=Questions]');
+    if ((await page.$$('.nb-sec')).length !== 1) throw new Error('section filter');
+    await page.click('[data-act=nb-cat][data-cat=all]');
+    await page.click('[data-act=nb-all][data-open="1"]');
+    if (await page.$$eval('.nb-item:not([open])', els => els.length)) throw new Error('not all open');
+    await page.click('[data-act=nb-all][data-open="0"]');
+    if (await page.$$eval('.nb-item[open]', els => els.length)) throw new Error('not all closed');
+  });
+  await page.setViewportSize({width: 390, height: 844}); await page.click('[data-act=nb-all][data-open="1"]').catch(() => {}); await page.waitForTimeout(150);
+  await page.screenshot({path: OUT + '/notebook-mobile.png', fullPage: true});
+  await page.click('[data-act=nb-all][data-open="0"]').catch(() => {}); await page.setViewportSize({width: 1280, height: 900});
+  await step('notebook: edit and delete go to the Sheet', async () => {
+    await page.click('.nb-item:has-text("HbA1c: what the number means") summary');
+    await page.click('.nb-item:has-text("HbA1c: what the number means") [data-act=edit-entry]');
+    if ((await page.inputValue('#f_category')) !== 'Tests') throw new Error('category not kept in the form');
+    await page.fill('#f_title', 'HbA1c: what the result means'); await page.click('#frm button[type=submit]'); await idle();
+    if (!rows('Notebook').some(x => x['Topic'] === 'HbA1c: what the result means')) throw new Error('not updated');
+    const n = rows('Notebook').length;
+    await page.click('.nb-item:has-text("HbA1c: what the result means") [data-act=edit-entry]');
+    await page.click('#frm-danger'); await page.click('#cf-ok'); await idle();
+    if (rows('Notebook').length !== n - 1 || rows('Notebook').some(x => /^HbA1c: what/.test(x['Topic']))) throw new Error('not deleted');
+  });
+  await step('notebook: PDF export, copy, questions into the doctor report', async () => {
+    await page.click('[data-act=nb-export][data-fmt=pdf]'); await page.waitForSelector('.file-li', {timeout: 8000}); await page.click('.mf [data-close]');
+    const doc = E.log.docs.find(d => d.items.some(i => i.p === 'Example Patient: health notebook'));
+    if (!doc) throw new Error('no notebook doc');
+    const ps = doc.items.map(i => i.p || '');
+    if (ps.indexOf('Diagnoses & conditions') < 0 || ps.indexOf('High blood pressure: why it matters') < 0 || ps.indexOf('• Raises the risk of stroke') < 0 || ps.some(x => /\*\*/.test(x))) throw new Error('doc content ' + ps.join(' | ').slice(0, 500));
+    if (ps.some(x => /Allergies/i.test(x))) throw new Error('allergy line in the notebook');
+    if (ps.indexOf('Warning signs') > ps.indexOf('Questions for the doctor')) throw new Error('section order');
+    await page.click('[data-act=nb-copy]');
+    const clip = await page.evaluate(() => window.__clip);
+    if (!/^EXAMPLE PATIENT: HEALTH NOTEBOOK/.test(clip) || !/WARNING SIGNS/.test(clip) || !/Source: Learned with Claude/.test(clip)) throw new Error('copy ' + clip.slice(0, 200));
+    await page.click('[data-act=tab][data-tab=report]'); await page.waitForSelector('#rep-preview .r-head');
+    await page.click('[data-act=rep-nbq]');
+    const v = await page.inputValue('#rep-reason'); if (!/• Is the HbA1c target 7%\?: Ask at the next visit/.test(v)) throw new Error('reason ' + v);
+    await page.click('[data-act=rep-nbq]');
+    if ((await page.inputValue('#rep-reason')) !== v) throw new Error('questions added twice');
+    await page.check('#rep-inc-notebook');
+    if (!/Notebook \(family notes for understanding\)/.test(await page.textContent('#rep-preview'))) throw new Error('notebook not in the report preview');
+    await page.uncheck('#rep-inc-notebook'); await page.fill('#rep-reason', '');
+  });
+  await step('notebook waits for the server update when Code.gs is older', async () => {
+    vm.runInContext("BUILD = '9'", E.ctx);
+    await page.reload(); await page.waitForSelector('.person-head h1'); await idle();
+    await page.click('[data-act=tab][data-tab=notebook]');
+    const t = await page.textContent('.tab-body'); if (!/update the server/.test(t)) throw new Error(t.slice(0, 200));
+    if (await page.$('[data-act=nb-add]')) throw new Error('add button shown for an old server');
+    if (!/server Build 9: update Code\.gs/.test(await page.textContent('.foot'))) throw new Error('footer hint');
+    vm.runInContext("BUILD = '10'", E.ctx);
+    await page.reload(); await page.waitForSelector('.person-head h1'); await idle();
+    await page.click('[data-act=tab][data-tab=notebook]'); await page.waitForSelector('.nb-sec');
+  });
+
   await step('add a person, then a profile photo', async () => {
     await page.click('[data-act=add-person]');
     await page.fill('#f_name', 'Ammu'); await page.selectOption('#f_relation', 'Mother');
@@ -169,6 +270,14 @@ const callCount = {};
     await page.screenshot({path: OUT + '/photo.png'});
   });
 
+  await step('notebook: a new person starts with an empty notebook that explains how to fill it', async () => {
+    await page.click('.chip-person:has-text("Ammu")'); await page.click('[data-act=tab][data-tab=notebook]');
+    const t = await page.textContent('.tab-body');
+    if (!/No notes yet/.test(t) || !/Put this in Ammu's notebook/.test(t) || !/Warning signs/.test(t)) throw new Error(t.slice(0, 300));
+    await page.setViewportSize({width: 390, height: 844}); await page.waitForTimeout(100);
+    await page.screenshot({path: OUT + '/notebook-empty.png', fullPage: true});
+    await page.setViewportSize({width: 1280, height: 900});
+  });
   await step("today's medicines: Take marks the right time of day", async () => {
     await page.click('.chip-person >> nth=0'); await page.click('[data-act=tab][data-tab=overview]');
     const btn = await page.$('.slot:has(.slot-h:text-is("Night")) [data-act=taken][data-slot=night]');

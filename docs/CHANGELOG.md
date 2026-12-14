@@ -1,5 +1,19 @@
 # Changes
 
+## Build 10 · 15 Dec 2026
+
+### A notebook for each person
+- New **Notebook** tab in each person's record, between Health history and Trends. It keeps what the family has learned about that person's health, sorted into sections: Overview, Diagnoses & conditions, Problems & symptoms, Tests & results, Medicines & treatment, Daily care, Warning signs, Questions for the doctor, Other.
+- Each note is a topic (e.g. "COPD: what it is") with details, where it came from (e.g. "Learned with Claude") and the date. Lists, numbered steps, small headings and **bold** words are shown as such. Tap a topic to open it; Open all / Close all; search; filter by section.
+- **+ Add note** (or **+ Add** inside a section), Edit and Delete, like every other entry. Family codes see and change only their own people's notebooks.
+- New Sheet tab **Notebook**: `Entry ID | Person ID | Person | Date | Time | Category | Topic | Details | Source`. Rows an AI adds there show up in the app within about 30 seconds. Category words such as "Diagnoses" or "Red flags" are understood and put in the right section.
+- Download the notebook as PDF, Google Doc or Word (family: PDF or Word), or **Copy** it as text for WhatsApp.
+- Doctor report: **Add questions from the notebook** copies the Questions section into "Reason for visit and questions"; **Notebook** can be ticked under Include.
+- Notebook notes stay out of the Timeline, Recent activity and Trends: they explain the record, they aren't events.
+- The AI guide tab and `docs/AI-PROMPT.md` (new section B14) say how an AI adds notebook rows: only when the user asks, shown first, one row per topic.
+- Until the server is updated, the Notebook tab says so (with the three steps) instead of accepting notes that the old server would not keep.
+- The app's saved copy on phones is renewed (`sw.js` cache `fhr-10`).
+
 ## Build 9 · 27 Nov 2026
 
 ### The app moves to GitHub Pages

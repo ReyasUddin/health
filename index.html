@@ -561,6 +561,48 @@ details.more summary{cursor:pointer;font-weight:600;font-size:15px}
 .lock-lbl{display:block;text-align:left;font-size:13px;color:var(--muted);margin:14px 0 4px}
 #lock-link{width:100%;font-size:14px}
 @media (max-width:560px){.card-head{flex-wrap:wrap}.vtabs{order:3}.mh-count b{font-size:19px}}
+
+/* ---------- Build 10: notebook ---------- */
+.t-learn{--tc:#3F5BA9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .t-learn{--tc:#9FB3F0}}
+.nb-top .card-head{margin-bottom:8px}
+.nb-actions{display:flex;gap:6px;flex-wrap:wrap}
+.nb-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.nb-tools .search{flex:1;min-width:200px;margin:0}
+.nb-cats{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.nb-list{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.nb-sec{padding:16px 18px 6px}
+.nb-sec .card-head{margin-bottom:2px}
+.nb-sec h2{display:flex;align-items:center;gap:10px}
+.nb-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--nbc) 14%,transparent);color:var(--nbc)}
+.nb-ic svg{width:18px;height:18px}
+.nb-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--nbc);margin-right:6px;flex:none}
+.nb-item{border-top:1px solid var(--line)}
+.nb-item:first-of-type{border-top:0}
+.nb-item>summary{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.nb-item>summary::-webkit-details-marker{display:none}
+.nb-item>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.nb-chev{width:18px;height:18px;flex:none;margin-top:2px;color:var(--muted);transition:transform .15s}
+.nb-item[open] .nb-chev{transform:rotate(90deg)}
+.nb-sum{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.nb-t{font-weight:600;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}
+.nb-pv{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nb-item[open] .nb-pv{display:none}
+.nb-body{padding:0 0 14px 28px;font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
+.nb-body p{margin:0 0 8px}
+.nb-body ul,.nb-body ol{margin:0 0 8px;padding-left:20px}
+.nb-body li{margin:3px 0}
+.nb-body h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:12px 0 4px;font-weight:600}
+.nb-body h4:first-child{margin-top:0}
+.nb-meta{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.nb-meta .spacer{flex:1}
+.nb-guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:6px;width:100%}
+.nb-guide div{padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.nb-guide b{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+.nb-how{margin:4px 0 0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.nb-say{font-style:italic}
+mark.hl{background:color-mix(in srgb,#E8B860 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+@media (max-width:560px){.nb-sec{padding:14px 14px 4px}.nb-body{padding-left:0}.nb-actions{width:100%}}
 </style>
 <script>
 (function(){
@@ -586,7 +628,7 @@ details.more summary{cursor:pointer;font-weight:600;font-size:15px}
     </button>
   </div>
 </header>
-<main class="wrap" id="app"><div class="loading">Opening your records…<p id="boot-msg" class="boot-msg" hidden></p><p class="build-stamp">Build 9 · 27 Nov 2026</p><p class="slow-hint">Still seeing this? Open the app from its link (reyasuddin.github.io/health) or from your Apps Script web app link that ends in <b>/exec</b>. A copy of the file opened from a Files app can’t reach your Google Sheet.</p></div></main>
+<main class="wrap" id="app"><div class="loading">Opening your records…<p id="boot-msg" class="boot-msg" hidden></p><p class="build-stamp">Build 10 · 15 Dec 2026</p><p class="slow-hint">Still seeing this? Open the app from its link (reyasuddin.github.io/health) or from your Apps Script web app link that ends in <b>/exec</b>. A copy of the file opened from a Files app can’t reach your Google Sheet.</p></div></main>
 <div id="modal-root" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -663,7 +705,7 @@ async function post(url, fn, args, token){
   let o;
   try { o = JSON.parse(t); } catch (e) {
     throw new Error(/accounts\.google|ServiceLogin|signin/i.test(t) ? 'LINK: That link asks for a Google sign-in. In Apps Script the deployment must say "Who has access: Anyone".'
-      : "LINK: That link didn't answer like Family Health Record. Use the web app link that ends in exec, and give that deployment a New version with Build 9.");
+      : "LINK: That link didn't answer like Family Health Record. Use the web app link that ends in exec, and give that deployment a New version with Build 10.");
   }
   if (!o.ok) throw new Error(o.e || 'Not saved.');
   return o.r;
@@ -699,7 +741,8 @@ const ICONS = {
   condition:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M12 11v6M9 14h6"/>',
   vaccine:'<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/>',
   history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
-  document:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/>'
+  document:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/>',
+  learn:'<path d="M2.5 5h6a3.5 3.5 0 0 1 3.5 3.5V20a2.5 2.5 0 0 0-2.5-2.5h-7z"/><path d="M21.5 5h-6A3.5 3.5 0 0 0 12 8.5V20a2.5 2.5 0 0 1 2.5-2.5h7z"/>'
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ''}</svg>`;
 const TYPES = {
@@ -713,12 +756,13 @@ const TYPES = {
   condition:{label:'Condition', plural:'Conditions', add:'Condition'},
   history:{label:'History item', plural:'Surgeries & history', add:'Surgery or history'},
   vaccine:{label:'Vaccination', plural:'Vaccinations', add:'Vaccination'},
-  document:{label:'Document', plural:'Documents', add:'Upload'}
+  document:{label:'Document', plural:'Documents', add:'Upload'},
+  learn:{label:'Notebook note', plural:'Notebook', add:'Notebook note'}
 };
 const TYPE_ORDER = ['symptom','dose','vital','exercise','visit','lab','note'];
 const HISTORY_TYPES = ['condition','history','vaccine','document'];
 const ALL_TYPES = TYPE_ORDER.concat(HISTORY_TYPES);
-const DATE_ONLY = {condition:1, history:1, vaccine:1, document:1};
+const DATE_ONLY = {condition:1, history:1, vaccine:1, document:1, learn:1};
 const PERSON_KEYS = ['id','name','relation','sex','dob','blood','height','phone','allergies','conditions','emergency','doctor','notes','color','demo'];
 
 const Store = {docs:{}, ready:false, slow:false, locked:false, error:'', review:[], sheetUrl:'', folderUrl:'', settings:{}, version:0, cachedAt:0, offline:false, build:''};
@@ -817,6 +861,8 @@ const profiles = () => Object.entries(Store.docs).filter(([k, d]) => k.indexOf('
 const getProfile = pid => Store.docs['p_' + pid];
 const logDocs = pid => Object.entries(Store.docs).filter(([k, d]) => k.indexOf('l_') === 0 && d && d.pid === pid);
 const entriesOf = pid => logDocs(pid).flatMap(([, d]) => d.entries || []).filter(e => e && e.at).sort((a, b) => b.at.localeCompare(a.at));
+const logOf = pid => entriesOf(pid).filter(e => e.type !== 'learn');
+const notebookOf = pid => entriesOf(pid).filter(e => e.type === 'learn').sort((a, b) => a.at.localeCompare(b.at));
 const personPayload = p => { const o = {}; PERSON_KEYS.forEach(k => { o[k] = p[k] == null ? '' : p[k]; }); return o; };
 const pname = pid => (getProfile(pid) || {}).name || '';
 const medPayload = (pid, m) => Object.assign({}, m, {pid, pname:pname(pid)});
@@ -958,6 +1004,8 @@ function entryLine(e){
       return {title:`${e.test}: ${e.result}${e.unit ? ' ' + e.unit : ''}`, badge:e.flag && e.flag !== '—' ? `<span class="badge${e.flag === 'Normal' ? ' good' : ' bad'}">${esc(e.flag)}</span>` : '', detail:[e.refRange && `normal ${e.refRange}`, e.lab, e.notes].filter(Boolean).join(' · ')};
     case 'note':
       return {title:e.title || 'Note', badge:'', detail:e.text || ''};
+    case 'learn':
+      return {title:e.title || 'Notebook note', badge:`<span class="badge">${esc(nbInfo(e.category).label)}</span>`, detail:nbPlain(e.text).replace(/\s+/g, ' ')};
     case 'condition':
       return {title:e.name || 'Condition', badge:`<span class="badge${e.status === 'Resolved' ? ' good' : ' bad'}">${esc(e.status || 'Active')}</span>`, detail:[`since ${fmtDate(e.at)}`, e.diagnosedBy && `diagnosed by ${e.diagnosedBy}`, e.notes].filter(Boolean).join(' · ')};
     case 'vaccine':
@@ -1002,7 +1050,7 @@ function activeConditions(pid){
   return Array.from(latest.values()).filter(e => e.status !== 'Resolved');
 }
 
-const UI = {pid:null, tab:'overview', tlType:'all', tlQuery:'', trendDays:'90', reports:{}, showPast:false, allDocs:false};
+const UI = {pid:null, tab:'overview', tlType:'all', tlQuery:'', trendDays:'90', reports:{}, showPast:false, allDocs:false, nbCat:'all', nbQuery:'', nbState:{}};
 try { const s = JSON.parse(localStorage.getItem('fhr.gs.ui') || '{}'); UI.pid = s.pid || null; UI.tab = s.tab || 'overview'; } catch (e) {}
 function saveUI(){ try { localStorage.setItem('fhr.gs.ui', JSON.stringify({pid:UI.pid, tab:UI.tab})); } catch (e) {} }
 
@@ -1037,7 +1085,7 @@ function render(){
   let html = bannersHTML(ps);
   if (!ps.length) html += isFamily() ? `<section class="card welcome"><h1>No records yet</h1><p class="muted">This code (${esc(Auth.label)}) isn't linked to anyone's record yet. Ask the person who gave you the code.</p><div class="row"><button class="btn" type="button" data-act="lock">Use a different code</button></div></section>` : welcomeHTML();
   else html += peopleHTML(ps) + personHTML(getProfile(UI.pid));
-  html += `<p class="foot">Family Health Record keeps what you and your family write down, in your own Google Sheet. It doesn't diagnose or replace a doctor; check medicines against the prescription. Build 9 · 27 Nov 2026${Store.build && Store.build !== '9' ? ` · server Build ${esc(Store.build)}: update Code.gs` : ''}.</p>`;
+  html += `<p class="foot">Family Health Record keeps what you and your family write down, in your own Google Sheet. It doesn't diagnose or replace a doctor; check medicines against the prescription. Build 10 · 15 Dec 2026${Store.build && Store.build !== '10' ? ` · server Build ${esc(Store.build)}: update Code.gs` : ''}.</p>`;
   app.innerHTML = html;
   if (fid) { const el = document.getElementById(fid); if (el) { try { el.focus({preventScroll:true}); if (sel && el.setSelectionRange) el.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
   const tb = $('.tabs'), st = tb && tb.querySelector('[aria-selected="true"]');
@@ -1142,7 +1190,7 @@ function doseStatus(m, entries, day){
 const qtyText = q => q == null ? '' : String(round(q, 2)).replace(/^0\.5$/, '½');
 
 function personHTML(p){
-  const entries = entriesOf(p.id);
+  const entries = logOf(p.id);
   const age = ageFrom(p.dob);
   const meta = [relLabel(p), age != null ? `${age} years` : '', p.sex].filter(Boolean).join(' · ');
   const allergies = splitList(p.allergies);
@@ -1154,11 +1202,12 @@ function personHTML(p){
   meds.forEach(m => { const s = doseStatus(m, entries, today); due += s.slots.length; done += s.slots.filter(k => s.done[k]).length; });
   const bp = entries.find(e => e.type === 'vital' && e.bpSys != null && e.bpDia != null);
   const lastVisit = entries.find(e => e.type === 'visit');
-  const tabs = [['overview','Overview'],['meds','Medicines'],['history','Health history'],['trends','Trends'],['timeline','Timeline'],['report','Doctor report'],['profile','Profile']];
+  const tabs = [['overview','Overview'],['meds','Medicines'],['history','Health history'],['notebook','Notebook'],['trends','Trends'],['timeline','Timeline'],['report','Doctor report'],['profile','Profile']];
   let body = '';
   if (UI.tab === 'timeline') body = timelineHTML(p, entries);
   else if (UI.tab === 'meds') body = medsHTML(p, entries);
   else if (UI.tab === 'history') body = historyHTML(p, entries);
+  else if (UI.tab === 'notebook') body = notebookHTML(p, notebookOf(p.id));
   else if (UI.tab === 'trends') body = trendsHTML(p, entries);
   else if (UI.tab === 'report') body = reportHTML(p, entries);
   else if (UI.tab === 'profile') body = profileHTML(p, entries);
@@ -1388,10 +1437,125 @@ function historyHTML(p, entries){
   </div>`;
 }
 
+const NB_CATS = [
+  {k:'Overview', label:'Overview', sub:'The big picture, in plain words', color:'#0C7566', icon:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>'},
+  {k:'Diagnosis', label:'Diagnoses & conditions', sub:'What each diagnosis means', color:'#B23A62', icon:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M12 11v6M9 14h6"/>'},
+  {k:'Problems', label:'Problems & symptoms', sub:'What is going on now, and why', color:'#C23A2C', icon:'<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/><path d="M11.5 9v6"/>'},
+  {k:'Tests', label:'Tests & results', sub:'What the tests and numbers show', color:'#A9700F', icon:'<path d="M9 3h6"/><path d="M10 3v6.5L4.6 19a1.4 1.4 0 0 0 1.2 2h12.4a1.4 1.4 0 0 0 1.2-2L14 9.5V3"/><path d="M7.5 15h9"/>'},
+  {k:'Medicines', label:'Medicines & treatment', sub:'What each medicine or treatment is for', color:'#0E7A6B', icon:'<path d="m10.5 20.5-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><path d="m8.5 8.5 7 7"/>'},
+  {k:'Daily care', label:'Daily care', sub:'Food, activity and care at home', color:'#3C8A2E', icon:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>'},
+  {k:'Warning signs', label:'Warning signs', sub:'When to get help urgently', color:'#B5532F', icon:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>'},
+  {k:'Questions', label:'Questions for the doctor', sub:'To ask at the next visit', color:'#3F5BA9', icon:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 16.8v.01"/>'},
+  {k:'Other', label:'Other', sub:'Anything else worth keeping', color:'#5A6B68', icon:'<path d="M6 3h9l4 4v14H6z"/><path d="M9.5 12h6M9.5 16h6"/>'}
+];
+const NB_ALIAS = [[/^(overview|summary|big picture|about|general)/i, 'Overview'], [/^(diagnos|condition|disease|illness)/i, 'Diagnosis'], [/^(problem|symptom|complaint|issue)/i, 'Problems'], [/^(test|lab|result|scan|report|investigation)/i, 'Tests'], [/^(medic|treatment|drug|therap|prescription|procedure|surgery)/i, 'Medicines'], [/^(daily|care|diet|food|lifestyle|home|exercise|activity)/i, 'Daily care'], [/^(warning|red flag|danger|emergency|urgent)/i, 'Warning signs'], [/^(question|ask)/i, 'Questions']];
+function nbCat(v){ const s = String(v || '').trim(); for (const [re, k] of NB_ALIAS) if (re.test(s)) return k; return 'Other'; }
+const nbInfo = v => NB_CATS.find(c => c.k === nbCat(v)) || NB_CATS[NB_CATS.length - 1];
+const nbIcon = c => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c.icon}</svg>`;
+function nbReady(){ return Number(Store.build || 0) >= 10; }
+function nbSorted(list){ const order = k => NB_CATS.findIndex(c => c.k === k); return list.slice().sort((a, b) => order(nbCat(a.category)) - order(nbCat(b.category)) || a.at.localeCompare(b.at)); }
+function nbFilter(notes){ const f = UI.nbCat || 'all'; return f !== 'all' && notes.some(e => nbCat(e.category) === f) ? f : 'all'; }
+function nbOpen(e, notes){ if ((UI.nbQuery || '').trim()) return true; return e.id in UI.nbState ? !!UI.nbState[e.id] : notes.length <= 3; }
+const NB_BULLET = /^[•\-*–·]\s+(.*)$/, NB_NUM = /^(\d{1,3})[.)]\s+(.*)$/, NB_MDH = /^#{1,4}\s+(.*)$/;
+function nbInline(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+function nbText(t){
+  const lines = String(t || '').replace(/\r/g, '').split('\n');
+  let h = '', list = null, para = [];
+  const flushP = () => { if (para.length) { h += `<p>${para.map(nbInline).join('<br>')}</p>`; para = []; } };
+  const flushL = () => { if (list) { h += `<${list.tag}${list.start > 1 ? ` start="${list.start}"` : ''}>${list.items.map(x => `<li>${nbInline(x)}</li>`).join('')}</${list.tag}>`; list = null; } };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { flushP(); flushL(); continue; }
+    let m = line.match(NB_BULLET);
+    if (m) { flushP(); if (!list || list.tag !== 'ul') { flushL(); list = {tag:'ul', items:[]}; } list.items.push(m[1]); continue; }
+    m = line.match(NB_NUM);
+    if (m) { flushP(); if (!list || list.tag !== 'ol') { flushL(); list = {tag:'ol', start:Number(m[1]), items:[]}; } list.items.push(m[2]); continue; }
+    flushL();
+    m = line.match(NB_MDH);
+    if (m) { flushP(); h += `<h4>${nbInline(m[1])}</h4>`; continue; }
+    if (line.length <= 60 && /:$/.test(line) && !/[.!?]/.test(line.slice(0, -1))) { flushP(); h += `<h4>${nbInline(line.slice(0, -1))}</h4>`; continue; }
+    para.push(line);
+  }
+  flushP(); flushL();
+  return h || '<p class="muted">No details written yet.</p>';
+}
+function nbPlain(t){
+  return String(t || '').replace(/\r/g, '').split('\n').map(l => { const x = l.trim(); const b = x.match(NB_BULLET); if (b) return '• ' + b[1]; const h = x.match(NB_MDH); return h ? h[1] : x; })
+    .join('\n').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\n{3,}/g, '\n\n').trim();
+}
+function nbHl(s, q){
+  const t = esc(s); if (!q) return t;
+  const qq = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return t.replace(new RegExp(qq, 'gi'), m => `<mark class="hl">${m}</mark>`);
+}
+function notebookHTML(p, notes){
+  const name = esc(p.name);
+  if (!nbReady()) return `<section class="card nb-top">${cardHead(`${name}'s notebook`)}<div class="empty-box">${isFamily()
+    ? `<p><b>The notebook is almost ready.</b> It appears here after the next update of the app's server. Nothing is lost.</p>`
+    : `<p><b>One step left: update the server.</b> This phone already has the new app; the notebook also needs Code.gs Build 10 in Apps Script.</p><ol class="nb-how"><li>Open your Google Sheet › Extensions › Apps Script. Replace everything in Code.gs with the new <b>server${SL}Code.gs</b> from GitHub and save.</li><li>Choose <b>setup</b> in the toolbar and press Run.</li><li>Deploy › Manage deployments › for each deployment: pencil › Version: <b>New version</b> › Deploy.</li></ol><p class="hint">Notes already written on the Notebook tab of the Sheet are kept, and show up here after that.</p>`}</div></section>`;
+  const add = `<button class="btn sm primary" type="button" data-act="nb-add">+ Add note</button>`;
+  if (!notes.length) return `<section class="card nb-top">${cardHead(`${name}'s notebook`, add, `What you learn about ${name}'s health, kept in one place and sorted by topic.`)}
+    <div class="empty-box"><p><b>No notes yet.</b> Two ways to add one:</p>
+      <ol class="nb-how"><li>Ask Claude about ${name}'s diagnoses, tests or medicines. When it makes sense to you, say <span class="nb-say">"Put this in ${name}'s notebook."</span> Claude sorts it into the right section and saves it only after you say so.</li><li>Or tap <b>+ Add note</b> and write it yourself.</li></ol>
+      <div class="nb-guide">${NB_CATS.filter(c => c.k !== 'Other').map(c => `<div style="--nbc:${c.color}"><b><span class="nb-dot"></span>${esc(c.label)}</b>${esc(c.sub)}</div>`).join('')}</div>
+    </div></section>`;
+  const f = nbFilter(notes);
+  const cnt = {}; notes.forEach(e => { const k = nbCat(e.category); cnt[k] = (cnt[k] || 0) + 1; });
+  const allOpen = notes.every(e => nbOpen(e, notes));
+  const exp = isFamily() ? [['pdf','PDF'],['docx','Word']] : [['pdf','PDF'],['gdoc','Google Doc'],['docx','Word']];
+  const actions = `<div class="nb-actions">${add}<button class="btn sm" type="button" data-act="nb-all" data-open="${allOpen ? '0' : '1'}">${allOpen ? 'Close all' : 'Open all'}</button>${exp.map(([k, l]) => `<button class="btn sm" type="button" data-act="nb-export" data-fmt="${k}">${l}</button>`).join('')}<button class="btn sm" type="button" data-act="nb-copy">Copy</button></div>`;
+  return `<section class="card nb-top">${cardHead(`${name}'s notebook <span class="count">${notes.length}</span>`, actions, `What you have learned about ${name}'s health, sorted by topic. Tap a topic to read it.`)}
+    <div class="nb-tools"><input class="search" id="nb-q" type="search" placeholder="Search the notebook" value="${esc(UI.nbQuery)}" aria-label="Search the notebook"></div>
+    <div class="nb-cats" role="group" aria-label="Sections"><button class="fchip" type="button" data-act="nb-cat" data-cat="all" aria-pressed="${f === 'all'}">All <span class="count">${notes.length}</span></button>${NB_CATS.filter(c => cnt[c.k]).map(c => `<button class="fchip" type="button" data-act="nb-cat" data-cat="${esc(c.k)}" aria-pressed="${f === c.k}" style="--nbc:${c.color}"><span class="nb-dot"></span>${esc(c.label)} <span class="count">${cnt[c.k]}</span></button>`).join('')}</div>
+  </section>
+  <div id="nb-list" class="nb-list">${nbListHTML(p, notes)}</div>`;
+}
+function nbListHTML(p, notes){
+  const f = nbFilter(notes), q = (UI.nbQuery || '').trim().toLowerCase();
+  const hit = e => !q || [e.title, e.text, e.source, nbInfo(e.category).label].join(' ').toLowerCase().indexOf(q) >= 0;
+  const secs = NB_CATS.filter(c => f === 'all' || c.k === f).map(c => ({c, items:notes.filter(e => nbCat(e.category) === c.k && hit(e))})).filter(x => x.items.length);
+  if (!secs.length) return `<p class="empty">Nothing in the notebook matches "${esc(UI.nbQuery.trim())}".</p>`;
+  return secs.map(({c, items}) => `<section class="card nb-sec" style="--nbc:${c.color}" data-cat="${esc(c.k)}">${cardHead(`<span class="nb-ic">${nbIcon(c)}</span><span>${esc(c.label)} <span class="count">${items.length}</span></span>`, `<button class="btn sm ghost" type="button" data-act="nb-add" data-cat="${esc(c.k)}" aria-label="Add a note to ${esc(c.label)}">+ Add</button>`)}
+    ${items.map(e => nbItemHTML(e, notes, q)).join('')}</section>`).join('');
+}
+function nbItemHTML(e, notes, q){
+  const pv = nbPlain(e.text).replace(/\s+/g, ' ').slice(0, 180);
+  return `<details class="nb-item" data-eid="${esc(e.id)}"${nbOpen(e, notes) ? ' open' : ''}><summary><svg class="nb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="nb-sum"><span class="nb-t">${nbHl(e.title || 'Note', q)}</span>${pv ? `<span class="nb-pv">${esc(pv)}</span>` : ''}</span></summary>
+    <div class="nb-body">${nbText(e.text)}<div class="nb-meta">${e.source ? `<span>Source: ${esc(e.source)}</span>` : ''}<span>Written ${esc(fmtDate(e.at))}</span><span class="spacer"></span><button class="btn sm ghost" type="button" data-act="edit-entry" data-eid="${esc(e.id)}">Edit</button></div></div></details>`;
+}
+function nbGen(){ const now = new Date(); return `${now.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})}, ${now.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'})} (${tzLabel()})`; }
+function nbGroups(p){ const list = nbSorted(notebookOf(p.id)); return NB_CATS.map(c => ({c, items:list.filter(e => nbCat(e.category) === c.k)})).filter(x => x.items.length); }
+const nbMeta = e => [e.source && 'Source: ' + e.source, 'Written ' + fmtDate(e.at)].filter(Boolean).join(' · ');
+function nbTextAll(p){
+  const L = [`${p.name.toUpperCase()}: HEALTH NOTEBOOK`, `Made ${nbGen()}`];
+  for (const {c, items} of nbGroups(p)) {
+    L.push('', c.label.toUpperCase());
+    for (const e of items) L.push('', e.title || 'Note', nbPlain(e.text), `(${nbMeta(e)})`);
+  }
+  L.push('', 'From Family Health Record. Notes to help the family understand; they do not replace the treating doctor.');
+  return L.join('\n');
+}
+function nbPayload(p){
+  const groups = nbGroups(p), n = groups.reduce((s, g) => s + g.items.length, 0);
+  return {title:`${p.name}: health notebook`, subtitle:'What the family has learned, sorted by topic', fileBase:`Notebook - ${p.name} - ${todayStr()}`, meta:[`Made ${nbGen()}`, plural(n, 'note')],
+    patientRows:[], allergies:'', showAllergyLine:false,
+    sections:groups.map(({c, items}) => ({title:c.label, items:items.map(e => ({h:e.title || 'Note', text:nbPlain(e.text), meta:nbMeta(e)}))})),
+    footer:`${p.name} · health notebook · Family Health Record. Notes to help the family understand; they do not replace the treating doctor.`,
+    emailSubject:`${p.name}: health notebook`, emailBody:nbTextAll(p)};
+}
+function exportNotebook(btn, opts){
+  const p = getProfile(UI.pid); if (!p) return;
+  withBusy(btn, 'Making it…', async () => {
+    try { showFiles(await run('api_exportReport', nbPayload(p), opts), 'The notebook is ready'); }
+    catch (e) { if (isLockErr(e)) lockOut(); else toast("The notebook couldn't be made: " + errMsg(e), 'bad'); }
+  });
+}
+
 function profileHTML(p, entries){
   const age = ageFrom(p.dob);
   const rows = [['Name', p.name], ['Relationship', relLabel(p)], ['Sex', p.sex], ['Date of birth', p.dob ? `${fmtDate(p.dob)}${age != null ? ` (${age} years)` : ''}` : ''], ['Blood group', p.blood], ['Height', p.height], ['Phone', p.phone], ['Allergies', p.allergies || 'None recorded'], ['Long-term conditions', p.conditions || 'None recorded'], ['Emergency contact', p.emergency], ['Regular doctor', p.doctor], ['Notes', p.notes]];
   const counts = ALL_TYPES.map(t => [t, entries.filter(e => e.type === t).length]).filter(x => x[1]);
+  const nbCount = notebookOf(p.id).length;
   const has = !!photoSrc(p);
   return `<div class="grid two">
     <section class="card">
@@ -1401,7 +1565,7 @@ function profileHTML(p, entries){
     </section>
     <div class="stack">
       <section class="card">${cardHead('In this record')}
-        ${counts.length || (p.meds || []).length ? `<div class="stat-grid">${(p.meds || []).length ? `<div class="stat"><b>${p.meds.length}</b><span>Medicines</span></div>` : ''}${counts.map(([t, n]) => `<div class="stat t-${t}"><b>${n}</b><span>${esc(TYPES[t].plural)}</span></div>`).join('')}</div>` : '<p class="empty">No entries yet.</p>'}
+        ${counts.length || (p.meds || []).length || nbCount ? `<div class="stat-grid">${(p.meds || []).length ? `<div class="stat"><b>${p.meds.length}</b><span>Medicines</span></div>` : ''}${counts.map(([t, n]) => `<div class="stat t-${t}"><b>${n}</b><span>${esc(TYPES[t].plural)}</span></div>`).join('')}${nbCount ? `<button class="stat t-learn" type="button" data-act="go-tab" data-tab="notebook" style="text-align:left;border:0;font:inherit;color:inherit;cursor:pointer"><b>${nbCount}</b><span>Notebook notes</span></button>` : ''}</div>` : '<p class="empty">No entries yet.</p>'}
       </section>
       <section class="card">${cardHead('Print and download')}
         <div class="stack" style="gap:8px">
@@ -1623,6 +1787,8 @@ function entryFields(type, p){
       return [F_AT, {key:'test', label:'Test', type:'suggest', options:LAB_TESTS, required:true}, {key:'result', label:'Result', type:'text', half:true, required:true}, {key:'unit', label:'Unit', type:'text', half:true, placeholder:'e.g. %, mg/dL'}, {key:'refRange', label:'Normal range on report', type:'text', half:true, placeholder:'e.g. 4.0–5.6'}, {key:'flag', label:'Result was', type:'segmented', options:['Normal','High','Low','—'], default:'—'}, {key:'lab', label:'Lab or hospital', type:'text'}, {key:'notes', label:'Notes', type:'textarea'}];
     case 'note':
       return [F_AT, {key:'title', label:'Title', type:'text', placeholder:'e.g. Diet change, sleep, travel'}, {key:'text', label:'Note', type:'textarea', rows:5, required:true}];
+    case 'learn':
+      return [{key:'category', label:'Section', type:'select', options:NB_CATS.map(c => [c.k, c.label]), default:'Overview'}, {key:'title', label:'Topic', type:'text', required:true, placeholder:'e.g. High blood pressure: what it is'}, {key:'text', label:'Details', type:'textarea', rows:11, required:true, placeholder:'Write it in plain words.', help:'Start a line with • or - for a list, or 1. for steps. Leave an empty line between paragraphs. A short line ending with : becomes a small heading.'}, {key:'source', label:'Where it came from (optional)', type:'text', placeholder:'e.g. Learned with Claude, Dr. Rahman said, or lab report of 3 Nov 2026'}, F_DATE('Date written')];
     case 'condition':
       return [F_DATE('Started or diagnosed'), {key:'name', label:'Condition', type:'suggest', options:COMMON_CONDITIONS, required:true, placeholder:'e.g. Type 2 diabetes'}, {key:'status', label:'Status', type:'segmented', options:['Active','Long-term','Resolved'], default:'Active'}, {key:'diagnosedBy', label:'Diagnosed by', type:'text', placeholder:'e.g. Dr. Rahman'}, {key:'notes', label:'Notes', type:'textarea'}];
     case 'vaccine':
@@ -1715,7 +1881,7 @@ function openForm(o){
     <div class="fields">${body}</div>
     <p class="form-err" id="frm-err" role="alert"></p>
     <footer class="mf">${o.danger ? `<button type="button" class="btn danger" id="frm-danger">${esc(o.danger.label)}</button>` : ''}<span class="spacer"></span><button type="button" class="btn" data-close="1">Cancel</button><button type="submit" class="btn primary" id="frm-ok">${esc(o.submitLabel || 'Save')}</button></footer>
-  </form>`);
+  </form>`, {wide:!!o.wide});
   const form = $('#frm');
   const update = () => {
     const v = readForm(o.fields);
@@ -1775,7 +1941,9 @@ function openEntryForm(pid, type, existing, preset){
   if (!existing && type === 'vital') { const last = lastOf(pid, 'vital'); values.sugarUnit = (last && last.sugarUnit) || 'mmol/L'; values.tempUnit = (last && last.tempUnit) || '°F'; }
   if (!existing && type === 'dose' && !values.medId) { const am = activeMeds(p); values.medId = values.medName ? '__other' : am.length ? am[0].id : '__other'; }
   if (existing && type === 'dose' && !existing.medId) values.medId = '__other';
-  openForm({title:existing ? `Edit ${TYPES[type].label.toLowerCase()}` : type === 'dose' ? 'Log a medicine dose' : `Add ${TYPES[type].label.toLowerCase()}`, sub:p.name, fields, values, submitLabel:existing ? 'Save changes' : 'Save',
+  if (type === 'learn') values.category = nbCat(values.category || 'Overview');
+  const title = type === 'learn' ? (existing ? 'Edit notebook note' : `Add to ${p.name}'s notebook`) : existing ? `Edit ${TYPES[type].label.toLowerCase()}` : type === 'dose' ? 'Log a medicine dose' : `Add ${TYPES[type].label.toLowerCase()}`;
+  openForm({title, sub:type === 'learn' ? '' : p.name, wide:type === 'learn', fields, values, submitLabel:existing ? 'Save changes' : 'Save',
     danger:existing ? {label:'Delete', onClick:() => openConfirm({title:'Delete this entry?', body:esc(`${entryLine(existing).title} · ${fmtDate(existing.at)}`), onConfirm:() => { removeEntry(pid, existing.id); render(); toast('Entry deleted', '', {label:'Undo', fn:() => { upsertEntry(pid, existing); render(); }}); }})} : null,
     onSubmit:(v, fail) => {
       const now = new Date().toISOString();
@@ -1804,8 +1972,9 @@ function openEntryForm(pid, type, existing, preset){
         return false;
       }
       if (type === 'document' && !existing && !e.url && !e.title) { fail('Take a photo, choose a file, or paste a link.'); return false; }
+      if (type === 'learn') { if (!nbReady()) { fail('Update the server (Code.gs, Build 10) before adding notebook notes.'); return false; } UI.nbState[e.id] = true; }
       upsertEntry(pid, e); render();
-      toast(`${TYPES[type].label} saved`);
+      toast(type === 'learn' ? `Saved to ${p.name}'s notebook` : `${TYPES[type].label} saved`);
     }});
 }
 const readB64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(new Error('Could not read the file.')); r.readAsDataURL(blob); });
@@ -1899,15 +2068,15 @@ function bulkSave(people, meds, entries){
   if (payload.people.length || payload.meds.length || payload.entries.length) Remote.push('api_upsert', [payload]);
 }
 
-const INCLUDE = [['meds','Medicines'],['conditions','Conditions'],['history','Surgeries & history'],['symptoms','Symptoms'],['vitals','Readings'],['exercise','Exercise'],['doses','Doses logged'],['visits','Doctor visits'],['labs','Lab tests'],['vaccines','Vaccinations'],['documents','Documents'],['notes','Notes']];
+const INCLUDE = [['meds','Medicines'],['conditions','Conditions'],['history','Surgeries & history'],['symptoms','Symptoms'],['vitals','Readings'],['exercise','Exercise'],['doses','Doses logged'],['visits','Doctor visits'],['labs','Lab tests'],['vaccines','Vaccinations'],['documents','Documents'],['notes','Notes'],['notebook','Notebook']];
 function repState(pid){
-  if (!UI.reports[pid]) UI.reports[pid] = {range:'30', from:addDays(todayStr(), -29), to:todayStr(), include:{meds:true, conditions:true, history:true, symptoms:true, vitals:true, exercise:true, doses:true, visits:true, labs:true, vaccines:false, documents:false, notes:false}, reason:'', summary:'', summaryAuto:true, email:''};
+  if (!UI.reports[pid]) UI.reports[pid] = {range:'30', from:addDays(todayStr(), -29), to:todayStr(), include:{meds:true, conditions:true, history:true, symptoms:true, vitals:true, exercise:true, doses:true, visits:true, labs:true, vaccines:false, documents:false, notes:false, notebook:false}, reason:'', summary:'', summaryAuto:true, email:''};
   return UI.reports[pid];
 }
 function setRange(pid, range){
   const rs = repState(pid); rs.range = range;
   const t = todayStr();
-  if (range === 'all') { const all = entriesOf(pid); rs.from = all.length ? all[all.length - 1].at.slice(0, 10) : t; rs.to = t; }
+  if (range === 'all') { const all = logOf(pid); rs.from = all.length ? all[all.length - 1].at.slice(0, 10) : t; rs.to = t; }
   else if (range !== 'custom') { rs.from = addDays(t, -(Number(range) - 1)); rs.to = t; }
 }
 function buildReport(p, rs){
@@ -1917,7 +2086,7 @@ function buildReport(p, rs){
   const by = t => inR.filter(e => e.type === t);
   const meds = (p.meds || []).filter(m => isActiveMed(m) || (m.start || m.end ? (m.start || '0000') <= to && (!m.end || m.end >= from) : rs.range === 'all')).map(m => Object.assign({}, m, {active:isActiveMed(m)})).sort((a, b) => (b.active - a.active) || String(a.name).localeCompare(String(b.name)));
   const R = {p, from, to, range:rs.range, days:daysBetween(from, to) + 1, generatedAt:new Date(), tz:tzLabel(), meds, symptoms:by('symptom'), vitals:by('vital'), exercise:by('exercise'), doses:by('dose'), visits:by('visit'), labs:by('lab'), notes:by('note'), documents:by('document'),
-    conditions:all.filter(e => e.type === 'condition'), history:all.filter(e => e.type === 'history'), vaccines:all.filter(e => e.type === 'vaccine'), include:rs.include, reason:rs.reason};
+    conditions:all.filter(e => e.type === 'condition'), history:all.filter(e => e.type === 'history'), vaccines:all.filter(e => e.type === 'vaccine'), notebook:nbSorted(notebookOf(p.id)), include:rs.include, reason:rs.reason};
   R.summary = rs.summaryAuto ? autoSummary(R) : rs.summary;
   return R;
 }
@@ -1996,6 +2165,7 @@ function reportSections(R){
   if (I.vaccines) S.push({title:'Vaccinations', head:['Date','Vaccine','Dose','Where'], rows:R.vaccines.map(v => [fmtDate(v.at), v.vaccine || '', v.dose || '', v.where || '']), empty:'No vaccinations recorded.'});
   if (I.documents && R.documents.length) S.push({title:'Documents', head:['Date','Title','Kind','Link'], rows:R.documents.map(d => [fmtDate(d.at), d.title || '', d.category || '', d.url || ''])});
   if (I.notes && R.notes.length) S.push({title:'Notes', head:['Date & time','Title','Note'], rows:R.notes.map(n => [fmtDT(n.at), n.title || '', n.text || ''])});
+  if (I.notebook && R.notebook.length) S.push({title:'Notebook (family notes for understanding)', head:['Section','Topic','Details','Source'], rows:R.notebook.map(n => [nbInfo(n.category).label, n.title || '', nbPlain(n.text), n.source || ''])});
   return S;
 }
 const PAPER_CSS = `
@@ -2074,6 +2244,7 @@ function emergencyPayload(p){
 
 function reportHTML(p){
   const rs = repState(p.id);
+  const nbQs = notebookOf(p.id).filter(e => nbCat(e.category) === 'Questions');
   if (rs.summaryAuto) rs.summary = autoSummary(buildReport(p, Object.assign({}, rs, {summaryAuto:false, summary:''})));
   const ranges = [['7','7 days'],['14','14 days'],['30','30 days'],['90','3 months'],['all','Everything']];
   return `<div class="report-layout">
@@ -2082,7 +2253,7 @@ function reportHTML(p){
       <div class="field"><span class="lbl">Period</span><div class="filters" style="margin:0">${ranges.map(([k, l]) => `<button class="fchip" type="button" data-act="rep-range" data-range="${k}" aria-pressed="${rs.range === k}">${l}</button>`).join('')}</div>
         <div class="row" style="margin-top:6px"><input class="input" id="rep-from" type="date" value="${esc(rs.from)}" aria-label="From" style="flex:1;min-width:130px"><span class="muted">to</span><input class="input" id="rep-to" type="date" value="${esc(rs.to)}" aria-label="To" style="flex:1;min-width:130px"></div></div>
       <div class="field"><span class="lbl">Include</span><div class="checks">${INCLUDE.map(([k, l]) => `<label><input type="checkbox" id="rep-inc-${k}"${rs.include[k] ? ' checked' : ''}>${l}</label>`).join('')}</div></div>
-      <div class="field"><label for="rep-reason">Reason for visit and questions for the doctor</label><textarea class="input" id="rep-reason" rows="3" placeholder="e.g. Headaches getting worse at night. Can I stop the knee medicine?">${esc(rs.reason)}</textarea></div>
+      <div class="field"><label for="rep-reason">Reason for visit and questions for the doctor</label><textarea class="input" id="rep-reason" rows="3" placeholder="e.g. Headaches getting worse at night. Can I stop the knee medicine?">${esc(rs.reason)}</textarea>${nbQs.length ? `<div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-act="rep-nbq">Add ${plural(nbQs.length, 'question')} from the notebook</button></div>` : ''}</div>
       <div class="field"><div class="row"><label for="rep-summary" style="flex:1">Summary</label><button class="btn sm ghost" type="button" data-act="rep-auto">Rebuild</button></div><textarea class="input" id="rep-summary" rows="7">${esc(rs.summary)}</textarea><small class="hint">Filled in from the entries. Edit it freely, or paste a summary your AI wrote.</small></div>
       ${isFamily() ? `<div class="export-grid">
         <button class="btn primary" type="button" data-act="rep-export" data-fmt="pdf">Download PDF</button>
@@ -2186,7 +2357,8 @@ const SHEET_DEFS = [
   {sheet:'Vaccinations', type:'vaccine', fields:[['Vaccine','vaccine'],['Dose','dose'],['Where','where'],['Notes','notes']]},
   {sheet:'History', type:'history', fields:[['Kind','category'],['Description','description'],['Where','where'],['Notes','notes']]},
   {sheet:'Documents', type:'document', fields:[['Title','title'],['Kind','category'],['File link','url'],['Notes','notes']]},
-  {sheet:'Notes', type:'note', fields:[['Title','title'],['Note','text']]}
+  {sheet:'Notes', type:'note', fields:[['Title','title'],['Note','text']]},
+  {sheet:'Notebook', type:'learn', fields:[['Category','category'],['Topic','title'],['Details','text'],['Source','source']]}
 ];
 const PEOPLE_DEF = [['Person ID','id'],['Name','name'],['Relation','relation'],['Sex','sex'],['Date of birth','dob','date'],['Blood group','blood'],['Height','height'],['Phone','phone'],['Allergies','allergies'],['Long-term conditions','conditions'],['Emergency contact','emergency'],['Regular doctor','doctor'],['Notes','notes']];
 const MED_DEF = [['Medicine ID','id'],['Person ID','__pid'],['Person','__pname'],['Medicine','name'],['Strength','strength'],['Form','form'],['Morning','morning','num'],['Noon','noon','num'],['Night','night','num'],['Other schedule','schedule'],['Food','meal'],['Started','start','date'],['Until','end','date'],['For','purpose'],['Prescribed by','prescribedBy'],['Status','status'],['Notes','notes'],['Type','type']];
@@ -2264,7 +2436,7 @@ async function planXlsxImport(file){
     m.status = /stop/i.test(m.status || '') ? 'stopped' : 'active';
     plan.meds.push({pid, m});
   }
-  for (const def of SHEET_DEFS) for (const r of rowsOf(def.sheet)) {
+  for (const def of SHEET_DEFS) for (const r of (def.type === 'learn' && !nbReady() ? [] : rowsOf(def.sheet))) {
     const date = cellDate(r['Date']); const pid = resolve(r);
     if (!date || !pid) { if (Object.values(r).some(x => String(x).trim())) plan.skipped++; continue; }
     const e = {id:String(r['Entry ID'] || '').trim() || newId(), type:def.type, at:`${date}T${cellTime(r['Time'])}`};
@@ -2480,6 +2652,10 @@ function createDemo(){
   add({type:'history', at:`${d(400)}T12:00`, category:'Family history', description:'Mother: diabetes. Father: heart disease.'});
   add({type:'vaccine', at:`${d(600)}T12:00`, vaccine:'COVID-19', dose:'Booster', where:'Upazila Health Complex'});
   add({type:'note', at:at(10, '20:00'), title:'Diet', text:'Started half plate of rice at dinner, more vegetables and dal.'});
+  if (nbReady()) {
+    add({type:'learn', at:at(15, '12:00'), category:'Diagnosis', title:'Type 2 diabetes: what it means', text:'The body does not use insulin well, so sugar stays high in the blood.\n\nWhat helps:\n• Medicines taken every day, as prescribed\n• Walking most days\n• Less rice and sweets\n\nHbA1c shows the average sugar over about 3 months.', source:'Example note'});
+    add({type:'learn', at:at(15, '12:00'), category:'Questions', title:'Is the HbA1c target 7%?', text:'Ask at the next visit what HbA1c the doctor wants, and when to test again.', source:'Example note'});
+  }
   E.forEach(e => upsertEntry(pid, e, {noRemote:true}));
   bulkSave([p], meds.map(m => ({pid, m})), E.map(e => ({pid, e})));
   UI.pid = pid; UI.tab = 'overview'; saveUI(); render();
@@ -2492,7 +2668,7 @@ document.addEventListener('click', ev => {
   const t = ev.target.closest('[data-act]'); if (!t) return;
   const a = t.dataset.act, pid = UI.pid;
   switch (a) {
-    case 'select-person': UI.pid = t.dataset.pid; saveUI(); render(); window.scrollTo({top:0}); break;
+    case 'select-person': UI.pid = t.dataset.pid; UI.nbCat = 'all'; UI.nbQuery = ''; saveUI(); render(); window.scrollTo({top:0}); break;
     case 'add-person': openProfileForm(null, 'Relative'); break;
     case 'quick-start': openProfileForm(null, t.dataset.rel); break;
     case 'demo': createDemo(); break;
@@ -2504,6 +2680,20 @@ document.addEventListener('click', ev => {
     case 'edit-profile': openProfileForm(getProfile(t.dataset.pid)); break;
     case 'del-profile': confirmDeletePerson(t.dataset.pid); break;
     case 'add-entry': openEntryForm(pid, t.dataset.type); break;
+    case 'nb-add': openEntryForm(pid, 'learn', null, {category:t.dataset.cat || (UI.nbCat && UI.nbCat !== 'all' ? UI.nbCat : 'Overview')}); break;
+    case 'nb-cat': UI.nbCat = t.dataset.cat; render(); break;
+    case 'nb-all': { const open = t.dataset.open === '1'; notebookOf(pid).forEach(e => { UI.nbState[e.id] = open; }); render(); break; }
+    case 'nb-export': exportNotebook(t, {[t.dataset.fmt]:true}); break;
+    case 'nb-copy': copyText(nbTextAll(getProfile(pid)), 'Copied. Paste it into WhatsApp, email or a message.'); break;
+    case 'rep-nbq': {
+      const rs = repState(pid);
+      const qs = notebookOf(pid).filter(e => nbCat(e.category) === 'Questions').map(e => '• ' + (e.title || '') + (e.text ? ': ' + nbPlain(e.text).replace(/\s+/g, ' ') : ''));
+      const have = rs.reason || '';
+      const add = qs.filter(q => have.indexOf(q) < 0);
+      if (add.length) rs.reason = (have.trim() ? have.trim() + '\n' : '') + add.join('\n');
+      render(); toast(add.length ? `${plural(add.length, 'question')} added` : 'Those questions are already there');
+      break;
+    }
     case 'edit-entry': { const f = findEntry(pid, t.dataset.eid); if (f) { closeModal(); openEntryForm(pid, f.entry.type, f.entry); } break; }
     case 'relog': { const last = entriesOf(pid).find(e => e.type === 'symptom' && !e.resolved && e.name && e.name.trim().toLowerCase() === t.dataset.name.toLowerCase()); openEntryForm(pid, 'symptom', null, {name:t.dataset.name, severity:last ? last.severity : 5, area:last ? last.area : ''}); break; }
     case 'resolve': resolveSymptom(pid, t.dataset.name); break;
@@ -2608,7 +2798,8 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('input', ev => {
   const el = ev.target; const id = el.id || '';
-  if (id === 'tl-q') { UI.tlQuery = el.value; const p = getProfile(UI.pid); const box = $('#tl-list'); if (p && box) box.innerHTML = timelineListHTML(entriesOf(p.id)); return; }
+  if (id === 'tl-q') { UI.tlQuery = el.value; const p = getProfile(UI.pid); const box = $('#tl-list'); if (p && box) box.innerHTML = timelineListHTML(logOf(p.id)); return; }
+  if (id === 'nb-q') { UI.nbQuery = el.value; const p = getProfile(UI.pid); const box = $('#nb-list'); if (p && box) box.innerHTML = nbListHTML(p, notebookOf(p.id)); return; }
   if (id.indexOf('rep-') !== 0 || !UI.pid) return;
   const rs = repState(UI.pid);
   if (id === 'rep-reason') rs.reason = el.value;
@@ -2624,6 +2815,7 @@ document.addEventListener('change', ev => {
   else if (id.indexOf('rep-inc-') === 0) { rs.include[id.slice(8)] = el.checked; if (rs.summaryAuto) render(); else updatePreview(); }
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#modal-root').hidden) closeModal(); });
+document.addEventListener('toggle', ev => { const d = ev.target; if (d && d.classList && d.classList.contains('nb-item') && d.dataset.eid) UI.nbState[d.dataset.eid] = d.open; }, true);
 document.addEventListener('submit', async ev => {
   if (!ev.target || ev.target.id !== 'lock-form') return;
   ev.preventDefault();

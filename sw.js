@@ -1,7 +1,7 @@
 // Family Health Record: keeps the app itself on this phone, so it opens at once, even without internet.
 // Health records are never stored here. The app keeps its own copy in the phone's storage (removed when you lock the phone),
 // and reading or saving always goes straight to your Google Sheet through your private link.
-const VERSION = 'fhr-9';
+const VERSION = 'fhr-10';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {

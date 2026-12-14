@@ -42,7 +42,7 @@ function seed(E) {
   const E = makeEnv(); const ownerCode = seed(E); const C = E.ctx;
   const post = o => JSON.parse(C.doPost({postData: {contents: typeof o === 'string' ? o : JSON.stringify(o)}}).getContent());
   await step('doPost answers only the app functions, and needs a code', async () => {
-    const p = post({fn: 'api_ping'}); if (!p.ok || p.r.build !== '9') throw new Error(JSON.stringify(p));
+    const p = post({fn: 'api_ping'}); if (!p.ok || p.r.build !== '10') throw new Error(JSON.stringify(p));
     for (const fn of ['setup', 'readAll_', 'auth_', 'constructor', 'toString', '__proto__', 'runWeeklyBackup', 'doGet', 'eval']) { const r = post({fn}); if (r.ok || !/Unknown request/.test(r.e)) throw new Error(fn + ' ' + JSON.stringify(r)); }
     if (!/could not be read/.test(post('{not json').e)) throw new Error('bad json');
     if (!/LOCKED/.test(post({fn: 'api_getAll'}).e)) throw new Error('no token');

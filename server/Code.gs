@@ -1,5 +1,5 @@
 /**
- * Family Health Record: Google Apps Script server (Build 9, 27 Nov 2026).
+ * Family Health Record: Google Apps Script server (Build 10, 15 Dec 2026).
  *
  * The app lives on GitHub Pages (https://reyasuddin.github.io/health/) and is installed on phones from there.
  * This file is the small server inside your Google Sheet: it reads and saves rows, keeps files in Drive and makes exports.
@@ -21,11 +21,11 @@
  */
 
 var APP = 'Family Health Record';
-var BUILD = '9';
+var BUILD = '10';
 var APP_URL = 'https://reyasuddin.github.io/health/';
 var GUIDE_TAB = 'AI guide';
 var NOTION_TAB = 'Notion import';
-var TABS_VERSION = '9';
+var TABS_VERSION = '10';
 var MAX_UPLOAD = 10 * 1024 * 1024;
 var MED_TYPES = ['Prescribed', 'OTC', 'Other'];
 
@@ -56,8 +56,11 @@ var ENTRY_TABS = [
   {tab: 'Documents', type: 'document', fields: [['Title', 'title', 'str'], ['Kind', 'category', 'str'], ['File link', 'url', 'text'], ['Notes', 'notes', 'str'],
     ['Status', 'status', 'str'], ['Text in file', 'ocr', 'str', 'keep'], ['File ID', 'fileId', 'text', 'keep'], ['File type', 'mime', 'str', 'keep'], ['Size', 'size', 'str', 'keep'], ['Added by', 'by', 'str', 'keep']],
     extra: ['Preview']},
-  {tab: 'Notes', type: 'note', fields: [['Title', 'title', 'str'], ['Note', 'text', 'str']]}
+  {tab: 'Notes', type: 'note', fields: [['Title', 'title', 'str'], ['Note', 'text', 'str']]},
+  // Build 10: one notebook per person, sorted by Category. What the family has learned about that person's health.
+  {tab: 'Notebook', type: 'learn', fields: [['Category', 'category', 'str'], ['Topic', 'title', 'str'], ['Details', 'text', 'str'], ['Source', 'source', 'str']], wide: ['Details']}
 ];
+var NOTEBOOK_CATS = ['Overview', 'Diagnosis', 'Problems', 'Tests', 'Medicines', 'Daily care', 'Warning signs', 'Questions', 'Other'];
 ENTRY_TABS.forEach(function (t) { t.kind = 'entry'; t.cols = BASE.concat(t.fields); });
 var DOCS = ENTRY_TABS.filter(function (t) { return t.type === 'document'; })[0];
 var ALL_TABS = [PEOPLE, MEDS].concat(ENTRY_TABS);
@@ -743,6 +746,10 @@ function ensureTabs_(ss, force) {
     });
     if (isNew) sh.autoResizeColumns(1, head.length);
     (t.extra || []).forEach(function (h) { var pc = head.indexOf(h); if (pc >= 0) sh.setColumnWidth(pc + 1, h === 'Picture' ? 70 : 110); });
+    (t.wide || []).forEach(function (h) {
+      var wc = head.indexOf(h);
+      if (wc >= 0) { sh.setColumnWidth(wc + 1, 520); sh.getRange(2, wc + 1, Math.max(1, sh.getMaxRows() - 1), 1).setWrap(true).setVerticalAlignment('top'); }
+    });
   });
   writeGuide_(ss);
   var s1 = ss.getSheetByName('Sheet1');
@@ -764,7 +771,7 @@ function guideLines_() {
     '5. Number columns hold numbers only, without units: Severity (0-10), BP systolic, BP diastolic, Pulse, SpO2 %, Blood sugar, Temperature, Weight kg, Minutes, Steps, Morning, Noon, Night.',
     '6. Leave a cell empty when the value is not known. Never guess numbers.',
     '7. Write symptom names and notes in English. Keep medicine brand names (e.g. Napa) as the user wrote them.',
-    '8. Never start a cell with = + - or @ (the Sheet reads it as a formula). Write Positive (+) instead of +, and Nil instead of -.',
+    '8. Never start a cell with = + - or @ (the Sheet reads it as a formula). Write Positive (+) instead of +, and Nil instead of -. For lists inside a cell, start each line with • (not -).',
     '9. Medicine log: start Notes with Morning dose, Noon dose or Night dose when the time of day is known; the app ticks that slot in Today\'s medicines. One row per dose actually taken (or skipped): never add a row for a dose that was only planned.',
     '10. Medicines Type: Prescribed when a doctor wrote it, OTC when it was bought without a prescription, Other for anything else (given in hospital, herbal, someone else\'s prescription). Leave it empty if you do not know. Put only the doctor\'s name in Prescribed by, never OTC or Self.',
     '11. Check for an existing row before adding (same person, date and test, visit or medicine) so nothing is added twice. Read the tab first.',
@@ -787,6 +794,13 @@ function guideLines_() {
     'To sort one: read "Text in file" (open the File link if the text is unclear, e.g. handwriting). Add the right rows on the other tabs (Lab tests, Doctor visits, Medicines, Conditions...) for the same person, dated as on the document.',
     'Then on the Documents row fill Title and Kind (Prescription, Lab report, Scan or X-ray, Discharge summary, Other), add a short summary in Notes, and set Status to Sorted. Never delete the Documents row or its file.',
     'Do not write in the Preview, File ID, File type, Size or Added by columns, or in the Photo and Picture columns of the People tab (the app sets those when someone adds a profile photo).',
+    '',
+    'NOTEBOOK (one notebook per person: what the family has learned about that person\'s health, sorted by topic)',
+    'Add or change Notebook rows only when the user asks to put something in a person\'s notebook, and only with the wording the user agreed to. One row per topic.',
+    'Category, one of: ' + NOTEBOOK_CATS.join(', ') + '. Overview = the big picture. Diagnosis = what each diagnosis or condition means. Problems = current problems and symptoms. Tests = what tests and results show. Medicines = what each medicine or treatment is for. Daily care = food, activity and care at home. Warning signs = when to get help urgently. Questions = questions for the doctor.',
+    'Topic: a short heading, e.g. "High blood pressure: what it is" or "HbA1c 7.6%: what it means". Details: plain English; start list lines with •, leave an empty line between paragraphs; split very long topics into several rows. Source: where it came from, e.g. "Learned with Claude", "Dr. Rahman, 3 Nov 2026", "Lab report 3 Nov 2026". Date: the day it was written; Time may stay empty.',
+    'To update a topic, change its row (same Person and Topic) instead of adding a second one. Never delete Notebook rows unless the user asks.',
+    'The Notebook is for understanding. Results, medicines, visits and diagnoses still go on their own tabs (Lab tests, Medicines, Doctor visits, Conditions) so the doctor report has them.',
     '',
     'TABS'
   ];
@@ -1141,6 +1155,15 @@ function buildReportDoc_(doc, rep) {
     para_(body, s.title, {size: 13, bold: true, color: '#0B5E53', before: 12, after: 4});
     if (s.text != null) { String(s.text).split('\n').forEach(function (line) { para_(body, line, {size: 10, after: 2}); }); return; }
     if (s.summary) para_(body, s.summary, {size: 9.5, after: 4});
+    if (s.items) {
+      if (!s.items.length) { para_(body, s.empty || 'Nothing recorded.', {size: 9.5, italic: true, color: '#5A6B68'}); return; }
+      s.items.forEach(function (it) {
+        para_(body, it.h || '', {size: 11, bold: true, color: '#14211F', before: 6, after: 2});
+        String(it.text || '').split('\n').forEach(function (line) { para_(body, line, {size: 10, after: 2}); });
+        if (it.meta) para_(body, it.meta, {size: 8.5, italic: true, color: '#5A6B68', after: 6});
+      });
+      return;
+    }
     if (s.rows && s.rows.length) table_(body, [s.head].concat(s.rows), {header: true, size: 8.5});
     else para_(body, s.empty || 'Nothing recorded.', {size: 9.5, italic: true, color: '#5A6B68'});
   });

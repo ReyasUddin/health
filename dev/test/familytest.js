@@ -75,6 +75,22 @@ function seed(E) {
     C.api_delete('vital', 'eA2', token);
     if (rows(E, 'Vitals').some(r => r['Entry ID'] === 'eA2')) throw new Error('delete');
   });
+  await step("notebook: family sees and writes only their own person's notebook (Build 10)", async () => {
+    E.setUser('owner@example.com');
+    C.api_upsert({entries: [{id: 'nR', type: 'learn', pid: 'pR', pname: 'Karim Example', at: '2026-12-14T12:00', category: 'Overview', title: 'Owner-only topic', text: 'x'}]}, '');
+    E.setUser('');
+    C.api_upsert({entries: [{id: 'nA', type: 'learn', pid: 'pA', pname: 'Amina', at: '2026-12-14T12:00', category: 'Diagnosis', title: 'Reflux: what it is', text: '• acid comes back up', source: 'Learned with Claude'}]}, token);
+    const r = rows(E, 'Notebook').find(x => x['Entry ID'] === 'nA');
+    if (!r || r['Category'] !== 'Diagnosis' || r['Topic'] !== 'Reflux: what it is' || r['Source'] !== 'Learned with Claude') throw new Error('row ' + JSON.stringify(r));
+    const d = C.api_getAll(token);
+    if (!d.entries.some(e => e.id === 'nA' && e.type === 'learn' && e.title === 'Reflux: what it is')) throw new Error('own notebook missing');
+    if (d.entries.some(e => e.id === 'nR')) throw new Error("someone else's notebook leaked");
+    throws(() => C.api_upsert({entries: [{id: 'nX', type: 'learn', pid: 'pR', pname: 'Karim Example', at: '2026-12-14T12:00', title: 'X'}]}, token), /own records/, 'notebook for other');
+    throws(() => C.api_upsert({entries: [{id: 'nR', type: 'learn', pid: 'pA', pname: 'Amina', at: '2026-12-14T12:00', title: 'stolen'}]}, token), /own records/, 'take over a notebook row');
+    throws(() => C.api_delete('learn', 'nR', token), /own records/, "delete someone else's notebook row");
+    C.api_delete('learn', 'nA', token);
+    if (rows(E, 'Notebook').some(x => x['Entry ID'] === 'nA') || !rows(E, 'Notebook').some(x => x['Entry ID'] === 'nR')) throw new Error('delete');
+  });
   await step('owner-only functions refuse a family code', async () => {
     throws(() => C.api_exportMain(token), /owner/, 'exportMain');
     throws(() => C.api_backupNow(token), /owner/, 'backup');

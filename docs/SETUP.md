@@ -1,4 +1,4 @@
-# Setup: from the Apps Script app to the installed app (Build 9)
+# Setup: from the Apps Script app to the installed app (Build 10)
 
 About 15 minutes, once. You need the laptop for steps 1–3 and the phone for step 4.
 
@@ -18,7 +18,7 @@ About 15 minutes, once. You need the laptop for steps 1–3 and the phone for st
 5. In the toolbar choose **setup** and press **Run**. Allow the permissions if asked.
 6. Open **Execution log**. It shows `Your owner code: XXXX-XXXX`. Write it down somewhere private (it is also in the app under Sheet & backup › Family access).
 
-What setup changes in the Sheet: the **Medicines** tab gets a **Type** column at the end (if it isn't there), and the **AI guide** tab is rewritten for Build 9. No rows are changed.
+What setup changes in the Sheet: missing tabs and columns are added (Build 9: **Type** on Medicines; Build 10: the **Notebook** tab) and the **AI guide** tab is rewritten for the current build. No rows are changed.
 
 ## 3. Give the "Anyone" deployment the new version
 
@@ -28,7 +28,7 @@ The installed app talks to the deployment whose access is **Anyone** (the one yo
 2. Click the deployment that says **Who has access: Anyone** (usually named Family). If you have two, use one and archive the other.
 3. Pencil (Edit) › Version: **New version** › Deploy.
 4. Copy its **Web app URL** (it ends in `/exec`).
-5. Do the same New version step for your own deployment ("Only myself") so the old link shows Build 9 too.
+5. Do the same New version step for your own deployment ("Only myself") so the old link shows the same build too.
 
 No "Anyone" deployment yet? Deploy › New deployment › type **Web app** › Execute as: **Me** › Who has access: **Anyone** › Deploy, then copy the URL.
 

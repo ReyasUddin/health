@@ -1,4 +1,4 @@
-# Handoff: how Family Health Record works (Build 9)
+# Handoff: how Family Health Record works (Build 10)
 
 For whoever changes the code next (a person, Claude, ChatGPT). Private details (the Sheet's ID, people, links, codes) are deliberately not in this public repository; they live in the owner's Google account and private notes.
 
@@ -29,6 +29,7 @@ Headers are matched by text, so columns can be in any order, but never rename th
 | Medicines | Medicine, Strength, Form, Morning, Noon, Night, Other schedule, Food, Started, Until, For, Prescribed by, Status, Notes, **Type** (Build 9) |
 | Medicine log | Medicine ID, Medicine, Status, Notes |
 | Symptoms, Vitals, Exercise, Doctor visits, Lab tests, Conditions, Vaccinations, History, Notes | see `ENTRY_TABS` in Code.gs |
+| Notebook (Build 10, entry type `learn`) | Category, Topic, Details, Source. Category is one of `NOTEBOOK_CATS`; Details is wrapped and 520 px wide (`wide` in `ENTRY_TABS`) |
 | Documents | Title, Kind, File link, Notes, Status, Text in file, File ID, File type, Size, Added by (all keep), Preview (cell image) |
 | AI guide | written by `guideLines_()` whenever `TABS_VERSION` changes or setup runs |
 | Notion import | work list for `api_notionImport` |
@@ -45,6 +46,7 @@ Headers are matched by text, so columns can be in any order, but never rename th
 - `Remote` is the save queue (`fhr.queue`): `push` → `pump` sends in order; network errors wait and retry (20 s, and on the `online` event); other errors stop at "Not saved · Fix". `replayQueue()` applies waiting changes on top of fresh server data.
 - `keep()` chooses localStorage (remembered phone, or the owner's Google session) or sessionStorage. `signOut()` clears token, cache, queue and photos.
 - Medicines: `medType()` (Type, or inferred from Prescribed by), `medStats()` (logged doses per medicine ID, or per typed name), `plannedDoses()`, `medsHTML()` / `medHistoryHTML()` / `openMedDetail()`, `restartMed()`, `quickTaken()` with the 3-minute double-tap guard.
+- Notebook (Build 10): `notebookOf(pid)` (type `learn`, oldest first) vs `logOf(pid)` (everything else, used by Overview, Timeline, Trends). `NB_CATS` lists the sections in display order; `nbCat()` maps a Category cell to a section (aliases such as "Diagnoses" or "Red flags"), unknown words go to Other. `nbText()` turns Details into safe HTML (escaped first; `•`/`-` lists, `1.` steps, short `…:` lines and `#` lines as headings, `**bold**`); `nbPlain()` is the text version for exports. Open/closed topics live in `UI.nbState` (a capture `toggle` listener). Exports send `sections[].items` (`{h, text, meta}`), which `buildReportDoc_` prints as heading, paragraphs and a grey source line. `nbReady()` is false when the server's build is below 10: the tab then shows the update steps and nothing of type `learn` is sent (an older server would silently drop it).
 - **Rule:** no `//` or `/*` inside `<script>` blocks (Apps Script has cut pages there). Use `SL` for slashes. `dev/tools/build_index.py` refuses to build otherwise. Comments belong in this file instead.
 
 ## 4. Build and test
@@ -52,8 +54,9 @@ Headers are matched by text, so columns can be in any order, but never rename th
 cd dev
 npm install && npx playwright install chromium
 npm run build        # dev/src → ../index.html
-npm test             # gastest (16 owner flows), familytest (31 family and security steps), githubtest (installed app)
+npm test             # gastest (24 owner flows), familytest (32 family and security steps), githubtest (installed app)
 ```
+Two steps depend on the time of day: the demo person gets doses at fixed times today, and a dose logged for later today counts as "just taken" by the double-tap guard. If "Take marks the right time of day" (owner) or "Taken now twice" (installed app) fails, run that suite again with another clock, e.g. `TZ=UTC npm run test:owner`.
 `test/gasmock.js` is a strict in-memory mock of the Apps Script services (unknown methods throw). It is not Google: real text reading, cell images, phone cameras, email and the Notion API are only tested against the mock.
 
 ## 5. Decisions
@@ -66,10 +69,12 @@ npm test             # gastest (16 owner flows), familytest (31 family and secur
 | Medicine Type as its own column, inferred when empty | Prescribed/OTC was being written into "Prescribed by" | Old rows show an inferred Type until edited or filled in |
 | Dose counts only from the Medicine log | A count must be a record, not a guess | Planned doses are shown separately and labelled |
 | Restart adds a new course | Keeps each course's dates for the doctor | More rows on the Medicines tab |
+| Notebook as its own tab (not the Notes tab) | Notes are dated record-keeping; the notebook is knowledge sorted by topic, and AIs need one clear place to write it | One more tab; an old server ignores it, so the app waits for Build 10 |
 
 ## 6. Known limits
 - Excel import adds rows without IDs again each time a file is imported.
 - Two changes to the same row at the same moment: the last one wins.
 - Handwriting and photos of screens read poorly.
 - Uploads need internet (they are not queued).
+- The 3-minute double-tap guard in `quickTaken()` also counts a dose dated later today as just taken (it compares the time difference without checking its sign).
 - The planned-dose figure assumes every slot in the pattern was meant every day from Started to Until (or today).
